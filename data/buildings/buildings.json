@@ -1,0 +1,82 @@
+{
+  "parts": [
+    {
+      "id": "floor",
+      "name": "床",
+      "layer": "floor",
+      "rule": "empty_ground",
+      "cost": {
+        "wood": 2
+      },
+      "color": "#c8a070"
+    },
+    {
+      "id": "wall",
+      "name": "壁",
+      "layer": "wall",
+      "rule": "floor_boundary",
+      "cost": {
+        "wood": 3
+      },
+      "color": "#6b4a2a"
+    },
+    {
+      "id": "door",
+      "name": "ドア",
+      "layer": "wall",
+      "rule": "on_wall",
+      "replaces": "wall",
+      "cost": {
+        "wood": 2
+      },
+      "color": "#d08a3a",
+      "glyph": "扉"
+    },
+    {
+      "id": "roof",
+      "name": "屋根",
+      "layer": "roof",
+      "rule": "on_floor",
+      "cost": {
+        "wood": 3
+      },
+      "color": "#a04040"
+    },
+    {
+      "id": "furniture",
+      "name": "家具",
+      "layer": "object",
+      "rule": "on_floor_inside",
+      "cost": {
+        "wood": 2
+      },
+      "color": "#e0c080",
+      "glyph": "家"
+    },
+    {
+      "id": "workbench",
+      "name": "作業台",
+      "layer": "object",
+      "rule": "on_floor_inside",
+      "cost": {
+        "wood": 5,
+        "stone": 2
+      },
+      "color": "#9a7040",
+      "facility": "workbench",
+      "glyph": "作"
+    },
+    {
+      "id": "chest",
+      "name": "収納箱",
+      "layer": "object",
+      "rule": "on_floor_inside",
+      "cost": {
+        "wood": 3
+      },
+      "color": "#b08040",
+      "facility": "storage",
+      "glyph": "箱"
+    }
+  ]
+}

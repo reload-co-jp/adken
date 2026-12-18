@@ -1,0 +1,40 @@
+{
+  "enemies": [
+    {
+      "id": "gacha_capsule",
+      "name": "ガチャカプセル",
+      "behavior": "flee",
+      "hp": 1,
+      "attack": 1,
+      "speed": 1,
+      "sight": 4,
+      "drops": [{ "item": "electronic_parts", "min": 1, "max": 1, "chance": 0.7 }],
+      "color": "#ff7ad0",
+      "glyph": "ガ"
+    },
+    {
+      "id": "rogue_robot_cleaner",
+      "name": "暴走お掃除ロボ",
+      "behavior": "chase",
+      "hp": 3,
+      "attack": 1,
+      "speed": 1,
+      "sight": 6,
+      "drops": [{ "item": "metal", "min": 1, "max": 1, "chance": 0.8 }, { "item": "cable", "min": 0, "max": 1, "chance": 0.5 }],
+      "color": "#ff5050",
+      "glyph": "ロ"
+    },
+    {
+      "id": "vending_golem",
+      "name": "自販機ゴーレム",
+      "behavior": "chase",
+      "hp": 6,
+      "attack": 2,
+      "speed": 2,
+      "sight": 5,
+      "drops": [{ "item": "food", "min": 1, "max": 2, "chance": 1.0 }, { "item": "precision_device", "min": 1, "max": 1, "chance": 0.6 }],
+      "color": "#ff9a30",
+      "glyph": "自"
+    }
+  ]
+}
