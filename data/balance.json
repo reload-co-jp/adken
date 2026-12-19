@@ -1,0 +1,14 @@
+{
+  "player_max_hp": 5,
+  "inventory_slots": 10,
+  "bare_hand_attack": 1,
+  "vision_radius": 3,
+  "auto_move_step_seconds": 0.12,
+  "auto_move_enemy_stop_distance": 3,
+  "base_width": 20,
+  "base_height": 20,
+  "demolish_refund_rate": 0.5,
+  "max_stack": 99,
+  "starting_storage": { "wood": 10, "stone": 4, "grass": 3 },
+  "starting_carry": ["axe", "pickaxe"]
+}

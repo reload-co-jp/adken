@@ -1,0 +1,23 @@
+{
+  "items": [
+    { "id": "wood", "name": "木材", "category": "material", "color": "#a8743a", "glyph": "木" },
+    { "id": "stone", "name": "石", "category": "material", "color": "#9a9a9a", "glyph": "石" },
+    { "id": "grass", "name": "草", "category": "material", "color": "#5fae4a", "glyph": "草" },
+    { "id": "iron", "name": "鉄", "category": "material", "color": "#7f8fa6", "glyph": "鉄" },
+    { "id": "food", "name": "食料", "category": "food", "color": "#e0884a", "glyph": "食", "heal": 2 },
+
+    { "id": "electronic_parts", "name": "電子部品", "category": "material", "color": "#3cc8a0", "glyph": "電", "city": "akihabara" },
+    { "id": "metal", "name": "金属", "category": "material", "color": "#b8c4d0", "glyph": "金", "city": "akihabara" },
+    { "id": "cable", "name": "ケーブル", "category": "material", "color": "#e8c33c", "glyph": "線", "city": "akihabara" },
+    { "id": "precision_device", "name": "精密機器", "category": "material", "color": "#c07aff", "glyph": "精", "city": "akihabara" },
+
+    { "id": "axe", "name": "斧", "category": "tool", "tool_type": "axe", "color": "#d0a060", "glyph": "斧" },
+    { "id": "pickaxe", "name": "つるはし", "category": "tool", "tool_type": "pickaxe", "color": "#a0a0c0", "glyph": "鶴" },
+    { "id": "weapon", "name": "鉄パイプ", "category": "tool", "tool_type": "weapon", "attack": 2, "color": "#c05050", "glyph": "武" }
+  ],
+  "tool_recipes": [
+    { "id": "axe", "result": "axe", "cost": { "grass": 3 } },
+    { "id": "pickaxe", "result": "pickaxe", "cost": { "wood": 2, "grass": 2 } },
+    { "id": "weapon", "result": "weapon", "cost": { "wood": 1, "iron": 2 } }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "cities": [
+    {
+      "id": "akihabara",
+      "name": "秋葉原",
+      "description": "電子部品店、ジャンク屋、ゲームショップが無限に連なる電脳迷宮。",
+      "main_resources": ["電子部品", "金属", "ケーブル", "精密機器"],
+      "difficulty": 1,
+      "unlocked_by_default": true,
+      "map_size": [15, 15],
+      "generator": "shop_maze",
+      "generator_params": {
+        "main_street_count": 2,
+        "alley_count": 6,
+        "shop_count": 7,
+        "shop_min_size": 2,
+        "shop_max_size": 4,
+        "shelf_chance": 0.25,
+        "escalator_count": 3
+      },
+      "tiles": {
+        "wall": { "name": "ビル", "passable": false, "color": "#20263a", "accent": "#35e0ff" },
+        "street": { "name": "中央通り", "passable": true, "color": "#3a3f52" },
+        "alley": { "name": "路地", "passable": true, "color": "#2e3344" },
+        "shop": { "name": "店内", "passable": true, "color": "#4a3c5c" },
+        "shelf": { "name": "商品棚", "passable": false, "color": "#6b4f8a", "glyph": "棚" },
+        "escalator": { "name": "エスカレーター", "passable": true, "color": "#2a6a7a", "gimmick": "conveyor" },
+        "entrance": { "name": "駅改札", "passable": true, "color": "#2f8f4f", "glyph": "出" }
+      },
+      "resource_table": [
+        { "node": "junk_box", "weight": 5, "where": "shop" },
+        { "node": "pc_tower", "weight": 3, "where": "shop" },
+        { "node": "cable_bundle", "weight": 3, "where": "any" },
+        { "node": "pallet_pile", "weight": 4, "where": "alley" },
+        { "node": "concrete_rubble", "weight": 3, "where": "alley" },
+        { "node": "steel_junk", "weight": 2, "where": "any" },
+        { "node": "planter", "weight": 3, "where": "street" },
+        { "node": "food_stall", "weight": 2, "where": "street" }
+      ],
+      "resource_count": [10, 14],
+      "enemy_table": [
+        { "enemy": "gacha_capsule", "weight": 4 },
+        { "enemy": "rogue_robot_cleaner", "weight": 4 },
+        { "enemy": "vending_golem", "weight": 2 }
+      ],
+      "enemy_count": [3, 5],
+      "enemy_min_distance": 5,
+      "background": "#10131f"
+    },
+    {
+      "id": "shinjuku",
+      "name": "新宿",
+      "description": "高層ビル、ネオン看板、複雑な路地が密集する超高層繁華街。",
+      "main_resources": ["鉄材", "ガラス", "家具", "照明器具"],
+      "difficulty": 2,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "shibuya",
+      "name": "渋谷",
+      "description": "巨大交差点、歩道橋、広告ビジョンが何層にも重なる都市。",
+      "main_resources": ["衣料品", "装飾品", "プラスチック", "広告機材"],
+      "difficulty": 2,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "ginza",
+      "name": "銀座",
+      "description": "百貨店、高級ブランド店、豪華な内装が続く商業街。",
+      "main_resources": ["高級木材", "宝飾素材", "装飾品", "高級家具"],
+      "difficulty": 3,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "asakusa",
+      "name": "浅草",
+      "description": "寺社建築、商店街、伝統的な建物が延々と続く門前町。",
+      "main_resources": ["木材", "和紙", "陶器", "伝統工芸素材"],
+      "difficulty": 2,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "ikebukuro",
+      "name": "池袋",
+      "description": "商業施設、ゲームセンター、アニメショップが連結した巨大複合施設。",
+      "main_resources": ["玩具", "ゲーム機", "プラスチック", "娯楽用品"],
+      "difficulty": 3,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "odaiba",
+      "name": "お台場",
+      "description": "巨大施設、人工島、立体道路、先端技術施設が広がる人工都市。",
+      "main_resources": ["先端部品", "合金", "強化ガラス", "特殊素材"],
+      "difficulty": 4,
+      "unlocked_by_default": false
+    }
+  ]
+}

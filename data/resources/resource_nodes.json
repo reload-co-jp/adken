@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    { "id": "tree", "name": "木", "tool": "axe", "drops": [{ "item": "wood", "min": 2, "max": 3 }], "color": "#3f7a32", "glyph": "木" },
+    { "id": "rock", "name": "岩", "tool": "pickaxe", "drops": [{ "item": "stone", "min": 2, "max": 3 }], "color": "#777777", "glyph": "岩" },
+    { "id": "bush", "name": "草むら", "tool": "", "drops": [{ "item": "grass", "min": 1, "max": 2 }], "color": "#4f9e3a", "glyph": "草" },
+    { "id": "iron_vein", "name": "鉱脈", "tool": "pickaxe", "drops": [{ "item": "iron", "min": 1, "max": 2 }], "color": "#5a6a80", "glyph": "鉱" },
+    { "id": "food_plant", "name": "食料植物", "tool": "", "drops": [{ "item": "food", "min": 1, "max": 1 }], "color": "#d07a3a", "glyph": "実" },
+
+    { "id": "pallet_pile", "name": "廃材パレット", "tool": "axe", "drops": [{ "item": "wood", "min": 2, "max": 3 }], "color": "#8a5a2a", "glyph": "材" },
+    { "id": "concrete_rubble", "name": "コンクリ片", "tool": "pickaxe", "drops": [{ "item": "stone", "min": 2, "max": 3 }], "color": "#8c8c8c", "glyph": "砕" },
+    { "id": "planter", "name": "植え込み", "tool": "", "drops": [{ "item": "grass", "min": 1, "max": 2 }], "color": "#3e8f3a", "glyph": "植" },
+    { "id": "steel_junk", "name": "鉄骨ジャンク", "tool": "pickaxe", "drops": [{ "item": "iron", "min": 1, "max": 2 }], "color": "#55657a", "glyph": "鉄" },
+    { "id": "food_stall", "name": "屋台", "tool": "", "drops": [{ "item": "food", "min": 1, "max": 1 }], "color": "#d0703a", "glyph": "屋" },
+    { "id": "junk_box", "name": "ジャンク箱", "tool": "", "drops": [{ "item": "electronic_parts", "min": 1, "max": 2 }], "color": "#2aa080", "glyph": "箱" },
+    { "id": "cable_bundle", "name": "ケーブル束", "tool": "axe", "drops": [{ "item": "cable", "min": 1, "max": 2 }], "color": "#c0a030", "glyph": "線" },
+    { "id": "pc_tower", "name": "ジャンクPC", "tool": "pickaxe", "drops": [{ "item": "metal", "min": 1, "max": 2 }, { "item": "precision_device", "min": 0, "max": 1 }], "color": "#6070a0", "glyph": "電" }
+  ]
+}
