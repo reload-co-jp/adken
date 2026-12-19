@@ -4,6 +4,8 @@ extends Control
 
 signal cell_tapped(cell: Vector2i)
 
+const PLAYER_TEXTURE: Texture2D = preload("res://assets/characters/player.png")
+
 var run: ExplorationRun
 var hover_cell: Vector2i = Vector2i(-1, -1)
 var path_preview: Array[Vector2i] = []
@@ -63,7 +65,6 @@ func _draw() -> void:
 		return
 	var m := run.map
 	var cs := cell_size()
-	var font := UIKit.font()
 	draw_rect(Rect2(origin(), Vector2(m.width, m.height) * cs), Color(str(run.city.get("background", "#000000"))))
 	for y in m.height:
 		for x in m.width:
@@ -85,13 +86,19 @@ func _draw() -> void:
 		if e.is_alive() and run.is_visible(e.pos):
 			_draw_enemy(e)
 	# プレイヤー
-	var pr := cell_rect(run.player_pos)
-	draw_circle(pr.get_center(), cs * 0.4, Color("#ffe14a"))
-	draw_circle(pr.get_center(), cs * 0.4, Color.BLACK, false, 2.0)
-	_draw_glyph(font, pr, "人", Color.BLACK, 0.5)
+	_draw_player(cell_rect(run.player_pos))
 	draw_rect(Rect2(origin(), Vector2(m.width, m.height) * cs), Color(UIKit.COLOR_ACCENT, 0.35), false, 2.0)
 	if m.in_bounds(hover_cell):
 		draw_rect(cell_rect(hover_cell), Color(1, 1, 1, 0.8), false, 2.0)
+
+
+func _draw_player(r: Rect2) -> void:
+	# アスペクト比を保ってセル内に収め、足元をセル下端に揃える
+	var tex_size := PLAYER_TEXTURE.get_size()
+	var k := minf(r.size.x / tex_size.x, r.size.y / tex_size.y)
+	var draw_size := tex_size * k
+	var pos := Vector2(r.get_center().x - draw_size.x / 2.0, r.end.y - draw_size.y)
+	draw_texture_rect(PLAYER_TEXTURE, Rect2(pos, draw_size), false)
 
 
 func _draw_tile_detail(p: Vector2i, r: Rect2, def: Dictionary) -> void:
