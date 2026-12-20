@@ -203,6 +203,10 @@ func _on_player_died() -> void:
 	GameState.fail_run()
 	SaveManager.clear_run()
 	SaveManager.save_base()
+	# 倒れるアニメを見せてから結果を出す
+	await get_tree().create_timer(0.9).timeout
+	if not is_inside_tree():
+		return
 	_show_result("力尽きた…", "探索中の所持品をすべて失った。\n拠点の建築物と保管素材は無事。HP は全回復した。", UIKit.COLOR_DANGER)
 
 

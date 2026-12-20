@@ -4,17 +4,39 @@ extends Control
 
 signal cell_tapped(cell: Vector2i)
 
-const PLAYER_TEXTURE: Texture2D = preload("res://assets/characters/player.png")
 
 var run: ExplorationRun
 var hover_cell: Vector2i = Vector2i(-1, -1)
 var path_preview: Array[Vector2i] = []
 var _tap := TapInput.new()
+var _player_anim := PlayerAnimator.new()
+## 最後に描画へ反映した主人公の位置。差分から移動アニメを起こす。
+var _shown_player_pos: Vector2i
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	resized.connect(queue_redraw)
+	if run != null:
+		_shown_player_pos = run.player_pos
+		run.player_acted.connect(_on_player_acted)
+		run.player_damaged.connect(func(_amount: int) -> void: _player_anim.play("hurt"))
+		run.player_died.connect(func() -> void: _player_anim.play("down"))
+
+
+func _process(delta: float) -> void:
+	if run == null:
+		return
+	if run.player_pos != _shown_player_pos:
+		_player_anim.on_move(run.player_pos - _shown_player_pos)
+		_shown_player_pos = run.player_pos
+	if _player_anim.update(delta):
+		queue_redraw()
+
+
+func _on_player_acted(_kind: String, target: Vector2i) -> void:
+	_player_anim.face(target - run.player_pos)
+	_player_anim.play("attack")
 
 
 func cell_size() -> float:
@@ -85,20 +107,21 @@ func _draw() -> void:
 	for e in run.enemies:
 		if e.is_alive() and run.is_visible(e.pos):
 			_draw_enemy(e)
-	# プレイヤー
-	_draw_player(cell_rect(run.player_pos))
+	_draw_player()
 	draw_rect(Rect2(origin(), Vector2(m.width, m.height) * cs), Color(UIKit.COLOR_ACCENT, 0.35), false, 2.0)
 	if m.in_bounds(hover_cell):
 		draw_rect(cell_rect(hover_cell), Color(1, 1, 1, 0.8), false, 2.0)
 
 
-func _draw_player(r: Rect2) -> void:
-	# アスペクト比を保ってセル内に収め、足元をセル下端に揃える
-	var tex_size := PLAYER_TEXTURE.get_size()
-	var k := minf(r.size.x / tex_size.x, r.size.y / tex_size.y)
-	var draw_size := tex_size * k
-	var pos := Vector2(r.get_center().x - draw_size.x / 2.0, r.end.y - draw_size.y)
-	draw_texture_rect(PLAYER_TEXTURE, Rect2(pos, draw_size), false)
+func _draw_player() -> void:
+	# 体の高さをマスの高さに合わせ、足元をマス下端中央に置く（武器や効果ははみ出してよい）
+	var r := cell_rect(run.player_pos)
+	var k := r.size.y / PlayerAnimator.BODY_HEIGHT
+	var foot := Vector2(r.get_center().x, r.end.y) + _player_anim.offset_cells() * r.size
+	var flip := -1.0 if _player_anim.flipped() else 1.0
+	draw_set_transform(foot, 0.0, Vector2(flip, 1.0))
+	draw_texture_rect_region(PlayerAnimator.TEXTURE, Rect2(-PlayerAnimator.ANCHOR * k, PlayerAnimator.FRAME_SIZE * k), _player_anim.frame_region(), _player_anim.modulate())
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _draw_tile_detail(p: Vector2i, r: Rect2, def: Dictionary) -> void:

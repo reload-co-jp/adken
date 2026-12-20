@@ -7,6 +7,9 @@ signal message(text: String)
 signal state_changed
 signal player_died
 signal returned_home
+## 表示用の通知。kind は "attack" / "gather"、target は対象マス。
+signal player_acted(kind: String, target: Vector2i)
+signal player_damaged(amount: int)
 
 var city_id: String
 var city: Dictionary
@@ -148,6 +151,7 @@ func gather(p: Vector2i) -> bool:
 		if added < int(drops[item_id]):
 			message.emit("%sが持ちきれなかった" % GameData.item_name(item_id))
 	map.objects.erase(p)
+	player_acted.emit("gather", p)
 	message.emit("%sを採集: %s" % [node.get("name", "?"), "、".join(got) if not got.is_empty() else "何も得られなかった"])
 	_end_turn()
 	return true
@@ -158,6 +162,7 @@ func attack(enemy: EnemyState) -> bool:
 		return false
 	var dmg := attack_power()
 	enemy.hp -= dmg
+	player_acted.emit("attack", enemy.pos)
 	if enemy.is_alive():
 		message.emit("%sに%dダメージ" % [enemy.display_name(), dmg])
 	else:
@@ -249,6 +254,7 @@ func _enemy_phase() -> void:
 			EnemyAI.Action.ATTACK:
 				var atk := int(e.def().get("attack", 1))
 				hp = maxi(0, hp - atk)
+				player_damaged.emit(atk)
 				message.emit("%sの攻撃: %dダメージ" % [e.display_name(), atk])
 
 
