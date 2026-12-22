@@ -19,13 +19,13 @@
         "escalator_count": 3
       },
       "tiles": {
-        "wall": { "name": "ビル", "passable": false, "color": "#20263a", "accent": "#35e0ff" },
-        "street": { "name": "中央通り", "passable": true, "color": "#3a3f52" },
-        "alley": { "name": "路地", "passable": true, "color": "#2e3344" },
-        "shop": { "name": "店内", "passable": true, "color": "#4a3c5c" },
-        "shelf": { "name": "商品棚", "passable": false, "color": "#6b4f8a", "glyph": "棚" },
-        "escalator": { "name": "エスカレーター", "passable": true, "color": "#2a6a7a", "gimmick": "conveyor" },
-        "entrance": { "name": "駅改札", "passable": true, "color": "#2f8f4f", "glyph": "出" }
+        "wall": { "name": "ビル", "passable": false, "color": "#20263a", "accent": "#35e0ff", "sprites": ["res://assets/tiles/akihabara/wall_1.png", "res://assets/tiles/akihabara/wall_2.png", "res://assets/tiles/akihabara/wall_3.png", "res://assets/tiles/akihabara/wall_4.png"] },
+        "street": { "name": "中央通り", "passable": true, "color": "#3a3f52", "sprites": ["res://assets/tiles/akihabara/street.png"] },
+        "alley": { "name": "路地", "passable": true, "color": "#2e3344", "sprites": ["res://assets/tiles/akihabara/alley.png"] },
+        "shop": { "name": "店内", "passable": true, "color": "#4a3c5c", "sprites": ["res://assets/tiles/akihabara/shop.png"] },
+        "shelf": { "name": "商品棚", "passable": false, "color": "#6b4f8a", "glyph": "棚", "sprites": ["res://assets/tiles/akihabara/shelf.png"] },
+        "escalator": { "name": "エスカレーター", "passable": true, "color": "#2a6a7a", "gimmick": "conveyor", "sprites": ["res://assets/tiles/akihabara/escalator.png"] },
+        "entrance": { "name": "駅改札", "passable": true, "color": "#2f8f4f", "glyph": "出", "sprites": ["res://assets/tiles/akihabara/entrance.png"] }
       },
       "resource_table": [
         { "node": "junk_box", "weight": 5, "where": "shop" },

@@ -12,6 +12,8 @@ var _tap := TapInput.new()
 var _player_anim := PlayerAnimator.new()
 ## 最後に描画へ反映した主人公の位置。差分から移動アニメを起こす。
 var _shown_player_pos: Vector2i
+## 画像パス -> Texture2D（読み込めなければ null）
+var _textures: Dictionary = {}
 
 
 func _ready() -> void:
@@ -96,8 +98,13 @@ func _draw() -> void:
 			var r := cell_rect(p)
 			var def := m.tile_def(p)
 			var col := Color(str(def.get("color", "#333333")))
-			draw_rect(r.grow(-1), col)
-			_draw_tile_detail(p, r, def)
+			var sprite := _tile_sprite(p, def)
+			if sprite != null:
+				draw_rect(r, col)
+				draw_texture_rect(sprite, r, false)
+			else:
+				draw_rect(r.grow(-1), col)
+			_draw_tile_detail(p, r, def, sprite != null)
 			if m.objects.has(p):
 				_draw_object(p, r)
 			if not run.is_visible(p):
@@ -124,11 +131,30 @@ func _draw_player() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-func _draw_tile_detail(p: Vector2i, r: Rect2, def: Dictionary) -> void:
+## 位置から決まる擬似乱数（描画のばらつき用）
+static func _cell_hash(p: Vector2i) -> int:
+	return absi((p.x * 73856093) ^ (p.y * 19349663))
+
+
+func _texture(path: String) -> Texture2D:
+	if not _textures.has(path):
+		_textures[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _textures[path]
+
+
+## 地形定義の "sprites" から位置ごとに 1 枚選ぶ。未設定なら null（色で描く）。
+func _tile_sprite(p: Vector2i, def: Dictionary) -> Texture2D:
+	var sprites: Array = def.get("sprites", [])
+	if sprites.is_empty():
+		return null
+	return _texture(str(sprites[_cell_hash(p) % sprites.size()]))
+
+
+func _draw_tile_detail(p: Vector2i, r: Rect2, def: Dictionary, has_sprite: bool) -> void:
 	var tile := run.map.get_tile(p)
-	if tile == "wall" and def.has("accent"):
+	if tile == "wall" and def.has("accent") and not has_sprite:
 		# 秋葉原: 通路に面したビル壁にネオン看板を灯す（位置から決まる擬似乱数）
-		var hash_v := absi((p.x * 73856093) ^ (p.y * 19349663)) % 5
+		var hash_v := _cell_hash(p) % 5
 		if hash_v < 2:
 			for d in DungeonMap.DIRS:
 				if run.map.is_terrain_passable(p + d):
@@ -144,13 +170,21 @@ func _draw_tile_detail(p: Vector2i, r: Rect2, def: Dictionary) -> void:
 		var c := r.get_center()
 		var s := r.size.x * 0.3
 		var perp := Vector2(-dir.y, dir.x)
-		draw_colored_polygon(PackedVector2Array([c + dir * s, c - dir * s + perp * s, c - dir * s - perp * s]), Color("#8ff4ff"))
-	elif def.has("glyph"):
+		draw_colored_polygon(PackedVector2Array([c + dir * s, c - dir * s + perp * s, c - dir * s - perp * s]), Color("#8ff4ff", 0.85 if has_sprite else 1.0))
+	elif def.has("glyph") and not has_sprite:
 		_draw_glyph(UIKit.font(), r, str(def["glyph"]), Color(1, 1, 1, 0.85), 0.5)
 
 
 func _draw_object(p: Vector2i, r: Rect2) -> void:
 	var node: Dictionary = GameData.resource_nodes.get(run.map.objects[p], {})
+	var sprite := _texture(str(node["sprite"])) if node.has("sprite") else null
+	if sprite != null:
+		# 縦横比を保ってマス内に収め、下端に揃える
+		var area := r.grow(-r.size.x * 0.06)
+		var k := minf(area.size.x / sprite.get_width(), area.size.y / sprite.get_height())
+		var size_px := sprite.get_size() * k
+		draw_texture_rect(sprite, Rect2(Vector2(area.get_center().x - size_px.x / 2.0, area.end.y - size_px.y), size_px), false)
+		return
 	var inner := r.grow(-r.size.x * 0.12)
 	draw_rect(inner, Color(str(node.get("color", "#888888"))))
 	draw_rect(inner, Color(0, 0, 0, 0.6), false, 2.0)
